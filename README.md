@@ -8,9 +8,9 @@ A free, browser-only starter kit that helps small businesses become readable and
 
 > **Honest limits, up front:** this kit **prepares** your site for AI answers. It does **not** track rankings, and it cannot **guarantee** that any AI assistant will mention you. `llms.txt` is an emerging convention — no assistant is required to read it. The 20 buyer questions are a **manual** spot-check, not automated tracking.
 
-![Live demo screenshot of AI Visibility Kit](https://image.thum.io/get/https://virabuilds.github.io/ai-visibility-kit/)
+![Live demo screenshot of AI Visibility Kit](https://api.microlink.io/?url=https%3A%2F%2Fvirabuilds.github.io%2Fai-visibility-kit%2F&screenshot=true&meta=false&embed=screenshot.url)
 
-*(Screenshot served by thum.io. If it does not render, open the live demo directly: https://virabuilds.github.io/ai-visibility-kit/)*
+*(Screenshot served by microlink.io. If it does not render, open the live demo directly: https://virabuilds.github.io/ai-visibility-kit/)*
 
 - **Live demo:** https://virabuilds.github.io/ai-visibility-kit/
 - **Repository:** https://github.com/ViraBuilds/ai-visibility-kit
