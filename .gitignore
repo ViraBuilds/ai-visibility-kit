@@ -1,0 +1,22 @@
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs and temp files
+*.log
+tmp/
+.tmp/
+
+# Dependency folders (the app itself has zero dependencies)
+node_modules/
+
+# Local env files
+.env
+.env.*

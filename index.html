@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Visibility Kit — free AEO starter kit for small businesses</title>
+<meta name="description" content="Free, private, browser-only kit that generates llms.txt, LocalBusiness and FAQ JSON-LD, an AI-crawler robots.txt, 20 buyer questions and a setup checklist. Prepares your site for AI answers — it does not track rankings.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#4f46e5">
+<meta property="og:title" content="AI Visibility Kit">
+<meta property="og:description" content="Free browser-only kit: llms.txt, LocalBusiness + FAQ JSON-LD, AI-crawler robots.txt, 20 buyer questions, checklist. Prepares your site for AI answers — it does not track rankings.">
+<meta property="og:url" content="https://virabuilds.github.io/ai-visibility-kit/">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234f46e5'/%3E%3Cpath d='M16 6.5l2.4 7.1 7.1 2.4-7.1 2.4L16 25.5l-2.4-7.1-7.1-2.4 7.1-2.4z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 3l1.9 5.6 5.6 1.9-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9z" fill="#fff"/><circle cx="18.6" cy="18.6" r="2.3" fill="#fff"/></svg>
+      </span>
+      <div class="brand-txt">
+        <h1>AI Visibility Kit</h1>
+        <p class="tagline">Free · no signup · your data never leaves this browser</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="saveState" class="save-state" aria-live="polite"></span>
+      <button type="button" id="btnSample" class="btn">Load sample</button>
+      <button type="button" id="btnClear" class="btn">Clear</button>
+      <button type="button" id="btnExport" class="btn">Export JSON</button>
+      <button type="button" id="btnImport" class="btn">Import JSON</button>
+      <button type="button" id="btnZip" class="btn btn-primary">Download all (.zip)</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="notice" role="note">
+    <strong>Honest limit:</strong> this kit <strong>prepares</strong> your site for AI answers. It does <strong>not</strong> track rankings and cannot <strong>guarantee</strong> mentions in ChatGPT, Gemini or Perplexity.
+  </div>
+
+  <div id="sampleBanner" class="notice notice-sample" hidden>
+    Sample data loaded — a fictional barber shop on example.com. Edit the fields to make it yours, or press <strong>Clear</strong> to start empty.
+  </div>
+
+  <div id="validationBox" class="warnbox" hidden>
+    <strong>Before you export, fix these:</strong>
+    <ul id="validationList"></ul>
+  </div>
+
+  <div class="layout">
+    <section class="form-col" id="formCol">
+
+      <section class="card">
+        <h2 class="card-title"><span class="num">1</span>Business details</h2>
+        <div class="grid2">
+          <div class="field">
+            <label for="bizName">Business name *</label>
+            <input type="text" id="bizName" autocomplete="organization" placeholder="e.g. The Corner Barbers">
+            <p class="hint hint-error" id="nameHint" hidden>Add your business name — it appears in every output.</p>
+          </div>
+          <div class="field">
+            <label for="bizUrl">Website</label>
+            <input type="text" id="bizUrl" inputmode="url" autocomplete="url" placeholder="example.com">
+            <p class="hint">https:// is added automatically.</p>
+          </div>
+          <div class="field">
+            <label for="bizCat">Type / category</label>
+            <select id="bizCat"></select>
+          </div>
+          <div class="field" id="catOtherWrap" hidden>
+            <label for="bizCatOther">Describe your business type</label>
+            <input type="text" id="bizCatOther" placeholder="e.g. mobile dog groomer">
+          </div>
+          <div class="field">
+            <label for="bizCity">City / area</label>
+            <input type="text" id="bizCity" autocomplete="address-level2" placeholder="e.g. Manchester">
+          </div>
+          <div class="field">
+            <label for="bizPhone">Phone</label>
+            <input type="text" id="bizPhone" inputmode="tel" autocomplete="tel" placeholder="+44 161 555 0139">
+          </div>
+          <div class="field">
+            <label for="bizEmail">Email</label>
+            <input type="text" id="bizEmail" inputmode="email" autocomplete="email" placeholder="hello@example.com">
+          </div>
+          <div class="field span2">
+            <label for="bizDesc">Short description</label>
+            <textarea id="bizDesc" rows="3" placeholder="1–2 sentences an AI assistant can quote: what you do, where you are, what makes you different."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title"><span class="num">2</span>Opening hours</h2>
+        <p class="hint card-hint">24-hour times like 09:00-17:30, or “Closed”. Blank days are left out of the outputs.</p>
+        <div class="hours-grid" id="hoursGrid"></div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title"><span class="num">3</span>Services &amp; prices</h2>
+        <div class="rows" id="svcRows"></div>
+        <button type="button" class="btn btn-add" data-add="service">+ Add service</button>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title"><span class="num">4</span>FAQs</h2>
+        <p class="hint card-hint">Questions customers actually ask. These feed the FAQPage schema and llms.txt.</p>
+        <div class="rows" id="faqRows"></div>
+        <button type="button" class="btn btn-add" data-add="faq">+ Add question</button>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title"><span class="num">5</span>Social &amp; profile links</h2>
+        <div class="rows" id="linkRows"></div>
+        <button type="button" class="btn btn-add" data-add="link">+ Add link</button>
+      </section>
+
+    </section>
+
+    <section class="out-col">
+      <div class="card out-card">
+        <h2 class="card-title"><span class="num">6</span>Outputs</h2>
+        <p class="hint card-hint">Everything updates live as you type. Nothing is sent anywhere.</p>
+
+        <div class="tabs" role="tablist" aria-label="Generated outputs" id="tabs">
+          <button type="button" class="tab" role="tab" id="tab-llms" data-tab="llms" aria-controls="panel-llms" aria-selected="true">llms.txt</button>
+          <button type="button" class="tab" role="tab" id="tab-schema" data-tab="schema" aria-controls="panel-schema" aria-selected="false" tabindex="-1">LocalBusiness JSON-LD</button>
+          <button type="button" class="tab" role="tab" id="tab-faq" data-tab="faq" aria-controls="panel-faq" aria-selected="false" tabindex="-1">FAQ JSON-LD</button>
+          <button type="button" class="tab" role="tab" id="tab-robots" data-tab="robots" aria-controls="panel-robots" aria-selected="false" tabindex="-1">robots.txt</button>
+          <button type="button" class="tab" role="tab" id="tab-questions" data-tab="questions" aria-controls="panel-questions" aria-selected="false" tabindex="-1">20 buyer questions</button>
+          <button type="button" class="tab" role="tab" id="tab-checklist" data-tab="checklist" aria-controls="panel-checklist" aria-selected="false" tabindex="-1">Checklist</button>
+        </div>
+
+        <div class="panel-wrap" id="panels">
+
+          <div class="tabpanel" id="panel-llms" role="tabpanel" aria-labelledby="tab-llms">
+            <p class="out-note">A markdown summary AI assistants can read. <strong>Where it goes:</strong> upload to your site root so <code>https://yoursite.com/llms.txt</code> opens in a browser. llms.txt is an emerging convention — no assistant is required to read it.</p>
+            <pre class="codebox"><code id="out-llms"></code></pre>
+            <div class="out-actions">
+              <button type="button" class="btn" data-copy="llms">Copy</button>
+              <button type="button" class="btn" data-download="llms">Download llms.txt</button>
+            </div>
+          </div>
+
+          <div class="tabpanel" id="panel-schema" role="tabpanel" aria-labelledby="tab-schema" hidden>
+            <p class="out-note">Structured business data for search engines and AI assistants. <strong>Where it goes:</strong> paste the whole block into your homepage <code>&lt;head&gt;</code>, just before <code>&lt;/head&gt;</code>. Valid schema helps assistants read your details accurately — it does not force citations.</p>
+            <pre class="codebox"><code id="out-schema"></code></pre>
+            <div class="out-actions">
+              <button type="button" class="btn" data-copy="schema">Copy</button>
+              <button type="button" class="btn" data-download="schema">Download local-business-jsonld.html</button>
+            </div>
+          </div>
+
+          <div class="tabpanel" id="panel-faq" role="tabpanel" aria-labelledby="tab-faq" hidden>
+            <p class="out-note">FAQ structured data built from your question/answer pairs (empty pairs are skipped). <strong>Where it goes:</strong> paste into the <code>&lt;head&gt;</code> of the page where the same questions and answers are visible to visitors — schema must match visible text.</p>
+            <pre class="codebox"><code id="out-faq"></code></pre>
+            <div class="out-actions">
+              <button type="button" class="btn" data-copy="faq">Copy</button>
+              <button type="button" class="btn" data-download="faq">Download faq-jsonld.html</button>
+            </div>
+          </div>
+
+          <div class="tabpanel" id="panel-robots" role="tabpanel" aria-labelledby="tab-robots" hidden>
+            <p class="out-note">AI-crawler access rules with plain-English notes. <strong>Where it goes:</strong> merge into the robots.txt at your site root — keep the rules you already have. Robots rules are voluntary: they tell compliant crawlers what is allowed and cannot force any assistant to cite or rank you.</p>
+            <pre class="codebox"><code id="out-robots"></code></pre>
+            <div class="out-actions">
+              <button type="button" class="btn" data-copy="robots">Copy</button>
+              <button type="button" class="btn" data-download="robots">Download robots.txt</button>
+            </div>
+          </div>
+
+          <div class="tabpanel" id="panel-questions" role="tabpanel" aria-labelledby="tab-questions" hidden>
+            <p class="out-note" id="qCount">20 questions · rebuilt live from your details</p>
+            <p class="out-note"><strong>Manual spot-check, not tracking:</strong> paste these into ChatGPT, Gemini or Perplexity, one at a time, and note whether your business is mentioned. This kit does not automate checks, does not produce ranking data, and a mention is never guaranteed.</p>
+            <pre class="codebox"><code id="out-questions"></code></pre>
+            <div class="out-actions">
+              <button type="button" class="btn" data-copy="questions">Copy all 20</button>
+              <button type="button" class="btn" data-download="questions">Download buyer-questions.txt</button>
+            </div>
+          </div>
+
+          <div class="tabpanel" id="panel-checklist" role="tabpanel" aria-labelledby="tab-checklist" hidden>
+            <p class="out-note">Plain-language steps to finish setup. Your ticks are saved in this browser. Nothing here guarantees AI mentions.</p>
+            <div class="check-head">
+              <span id="checkProgress">0/10 done</span>
+              <div class="checkbar" aria-hidden="true"><span id="checkBar"></span></div>
+              <button type="button" class="btn btn-small" id="btnResetChecks">Reset checks</button>
+            </div>
+            <ul class="checklist" id="checkList"></ul>
+            <div class="out-actions">
+              <button type="button" class="btn" data-copy="checklist">Copy</button>
+              <button type="button" class="btn" data-download="checklist">Download checklist.txt</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><strong>ai-visibility-kit</strong> — free and private. It prepares your site for AI answers; it does not track rankings or guarantee AI mentions. llms.txt is an emerging convention, not a standard every assistant reads.</p>
+    <p><a href="https://github.com/ViraBuilds/ai-visibility-kit" target="_blank" rel="noopener">GitHub repo</a> · <a href="https://virabuilds.github.io/ai-visibility-kit/" target="_blank" rel="noopener">Live demo</a> · MIT licensed · runs 100% in your browser</p>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+<noscript><div class="wrap"><div class="notice">This tool needs JavaScript. Everything runs locally in your browser — nothing is uploaded.</div></div></noscript>
+<script src="app.js"></script>
+</body>
+</html>
