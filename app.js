@@ -49,7 +49,7 @@ const CHECKLIST_ITEMS = [
   { id: "ck2",  title: "Paste the LocalBusiness JSON-LD into your homepage head",
     detail: "Copy the whole script block just before </head>. Then check the page at validator.schema.org. If your CMS has an SEO/head field, that is the right spot." },
   { id: "ck3",  title: "Paste the FAQPage JSON-LD on the page with your visible FAQ",
-    detail: "The questions and answers in the schema must match text visitors can actually see on that page — never add hidden FAQs." },
+    detail: "Google removed FAQ rich results from Search on May 7, 2026, so this markup no longer earns an FAQ dropdown there; it remains valid, harmless schema.org that other tools can read, and the visible Q&A text is what helps most. — never add hidden FAQs." },
   { id: "ck4",  title: "Merge the AI-crawler rules into your existing robots.txt",
     detail: "Add the allow blocks to the robots.txt at your site root. Keep any rules you already have instead of replacing the whole file." },
   { id: "ck5",  title: "Keep prices, hours and services as real text on your site",
@@ -76,7 +76,7 @@ const AI_BOTS = [
   ["Claude-SearchBot",  "Anthropic — powers the index Claude's search uses for citations and links."],
   ["PerplexityBot",     "Perplexity — crawls the web to answer user questions and cite sources."],
   ["Perplexity-User",   "Perplexity — fetches a page when a user asks Perplexity to open that specific page."],
-  ["Google-Extended",   "Google — controls only whether your content may be used to train or ground Gemini models/products covered by that token. It does not control inclusion/ranking in Google Search or appearance in AI Overviews (those use Googlebot/normal Search controls), and allowing it does not boost Search/AI Overview visibility. Switch Allow to Disallow only if you want to opt out of that Gemini use; disallowing it will not remove your site from Search or AI Overviews."],
+  ["Google-Extended",   "Google — controls only whether your content may be used to train future Gemini models and to ground Gemini responses outside Search. It does not affect inclusion or ranking in Google Search, and it does not control AI Overviews or AI Mode (those use Googlebot/normal Search controls), and allowing it does not boost Search/AI Overview visibility. Switch Allow to Disallow only if you want to opt out of that Gemini use; disallowing it will not remove your site from Search or AI Overviews."],
   ["Applebot-Extended", "Apple — optional crawler used for Apple Intelligence. Keep the regular Applebot rules (if any) untouched for Siri and Spotlight."],
   ["Amazonbot",         "Amazon — crawls the web, including for Alexa and Amazon AI services."],
   ["Meta-ExternalAgent", "Meta — crawls public content for Meta AI products and training."]
