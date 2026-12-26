@@ -61,13 +61,13 @@ Small service businesses — barbers, salons, clinics, cafés, plumbers, electri
 - Paste the block into the `<head>` of the page where those questions are **visible** (FAQ page, service page, or homepage).
 - The schema must mirror text users can actually see — never add hidden FAQs.
 - Verify with https://validator.schema.org/.
-- Honest note: Google largely restricted FAQ rich results in 2023 to well-known authoritative government and health sites, so FAQPage markup no longer earns a Google FAQ rich result for ordinary or small-business sites. Do not expect an expandable FAQ in Google Search; it remains machine-readable structure matching your visible text, with no guarantee of a rich result, citation, or mention.
+- Honest note: Google fully removed FAQ rich results from Search on May 7, 2026 (after restricting them in 2023 to well-known authoritative government and health sites), so FAQPage markup no longer earns a Google FAQ rich result for ordinary or small-business sites. It remains valid, harmless schema.org that other assistants and tools can read, and the visible Q&A text on your page is what helps most. No tool can promise of a rich result, citation, or mention.
 
 ### 4. robots.txt AI snippet
 - Open your existing `robots.txt` at `https://yoursite.com/robots.txt` (or create one at the site root).
 - **Merge** the allow-blocks into it — do not delete rules you already have.
 - Each block carries a plain-English comment explaining the crawler: GPTBot, ChatGPT-User, OAI-SearchBot, ClaudeBot, Claude-User, Claude-SearchBot, PerplexityBot, Perplexity-User, Google-Extended, Applebot-Extended, Amazonbot, Meta-ExternalAgent.
-- Honest note: listing a bot with `Allow: /` only confirms the default. robots.txt is honoured voluntarily and cannot force citations. `Google-Extended` controls only whether your content may be used for training/grounding Gemini models/products covered by that token — it does not control inclusion or ranking in Google Search, nor appearance in Google Search AI features such as AI Overviews (those use Googlebot and normal Search controls). Allowing it does not boost Search or AI Overview visibility; disallowing it does not remove your site from Search or AI Overviews. If you ever want to *block* Gemini's use of your content, flip Google-Extended to `Disallow`.
+- Honest note: listing a bot with `Allow: /` only confirms the default. robots.txt is honoured voluntarily and cannot force citations. `Google-Extended` controls only whether your content may be used for training future Gemini models and grounding Gemini responses outside Search — it does not control inclusion or ranking in Google Search, and it does not control AI Overviews or AI Mode (Google points site owners to the generative-AI controls in Search Console for that). Allowing it does not boost Search or AI Overview visibility; disallowing it will not keep a business out of Google's AI answers. If you ever want to *block* Gemini's use of your content, flip Google-Extended to `Disallow`.
 
 ### 5. 20 buyer questions
 - Click **Copy all 20**, then paste them one at a time into ChatGPT, Gemini and Perplexity.
