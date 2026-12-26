@@ -76,7 +76,7 @@ const AI_BOTS = [
   ["Claude-SearchBot",  "Anthropic — powers the index Claude's search uses for citations and links."],
   ["PerplexityBot",     "Perplexity — crawls the web to answer user questions and cite sources."],
   ["Perplexity-User",   "Perplexity — fetches a page when a user asks Perplexity to open that specific page."],
-  ["Google-Extended",   "Google — controls only whether your content may be used to train future Gemini models and to ground Gemini responses outside Search. It does not affect inclusion or ranking in Google Search, and it does not control AI Overviews or AI Mode (those use Googlebot/normal Search controls), and allowing it does not boost Search/AI Overview visibility. Switch Allow to Disallow only if you want to opt out of that Gemini use; disallowing it will not remove your site from Search or AI Overviews."],
+  ["Google-Extended",   "Google — controls only whether your content may be used to train future Gemini models and to ground Gemini responses outside Search. It does not affect inclusion or ranking in Google Search, and it does not control AI Overviews or AI Mode (Google points to the generative-AI controls in Search Console for that), and allowing it does not boost Search/AI Overview visibility. Switch Allow to Disallow only if you want to opt out of that Gemini use; disallowing it will not keep a business out of Google's AI answers."],
   ["Applebot-Extended", "Apple — optional crawler used for Apple Intelligence. Keep the regular Applebot rules (if any) untouched for Siri and Spotlight."],
   ["Amazonbot",         "Amazon — crawls the web, including for Alexa and Amazon AI services."],
   ["Meta-ExternalAgent", "Meta — crawls public content for Meta AI products and training."]
